@@ -20,11 +20,11 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
     #map { height: 400px; flex: none; }
 }
 </style>
-</style>
 </head>
 <body>
 
 <h1>Weather Forecast Application</h1>
+
 <h2>Select Location</h2>
 <button onclick="getGPSLocation()">Use My GPS</button>
 <button onclick="getWeather()">Manual Location</button>
@@ -42,8 +42,12 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 <div id="forecastResult"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    const apiKey = "33d665553f652e23db8fc17b6216936d";git
-    const map = L.map('map').setView([8.360, 124.868], 15);
+    const apiKey = "33d665553f652e23db8fc17b6216936d";
+
+     
+// Initialize Maps
+
+const map = L.map('map').setView([8.360, 124.868], 15);
 
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -58,7 +62,6 @@ satellite.addTo(map);
 L.control.layers({ "OpenStreetMap": osm, "Satellite": satellite }).addTo(map);
 
 let marker;
-
 // Manual City Search
 
 async function getWeather() {
@@ -77,15 +80,15 @@ async function getWeather() {
         getWeatherByCoordinates(data.coord.lat, data.coord.lon);
 
     } catch (error) {
+        
         alert(error.message);
     }
-}
-// Map Click
+    // Map Click
 
-map.on('click', e => {
-    getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
-});
-// Get Current Weather and Forecast
+    map.on('click', e => {
+        getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
+    });
+    // Get Current Weather and Forecast
 
 async function getWeatherByCoordinates(lat, lon) {
     document.getElementById("locationResult").innerHTML = "Loading weather...";
@@ -135,13 +138,6 @@ async function getWeatherByCoordinates(lat, lon) {
 
         map.flyTo([lat, lon], 15);
 
-    } catch (error) {
-        document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
-        alert(error.message);
-    }
-}
-map.flyTo([lat, lon], 15);
-
         // Five-Day Forecast
 
         const forecastResponse = await fetch(`${url}forecast?${params}`);
@@ -165,9 +161,14 @@ map.flyTo([lat, lon], 15);
             </div>
         `;
 
-    
+    } catch (error) {
+        document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
+        alert(error.message);
+    }
+}
+}
 
+</script>
 
 </body>
- </html>
-
+</html>
