@@ -13,7 +13,14 @@
 </html>
 <title>Weather Forecast Application</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <body>
+<style>
+body { font-family: Arial; margin: 20px; }
+.container, .forecast-container { display: flex; gap: 15px; flex-wrap: wrap; }
+#map { height: 500px; flex: 1; min-width: 300px; }
+.weather-info { flex: 1; min-width: 250px; }
+</style>
 
 <h1>Weather Forecast Application</h1>
 
@@ -34,3 +41,4 @@
 <div id="forecastResult"></div>
 
 </body>
+
